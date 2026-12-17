@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { price, products, type Product } from "./catalog";
+import { orderTestMode } from "./store/commerce";
 
 const skills = [
   ["Blender", ["Criação de animações", "Animação de personagens rigados", "Validação de animações", "Exportação de animações para Unity"]],
@@ -104,6 +105,7 @@ export default function Home() {
         <section className="section offers-section" id="ofertas">
           <div className="wrap">
             <div className="section-title"><span className="eyebrow christmas">Oferta de Natal</span><h2>Pacotes Krewo</h2><p>As oito skills já acompanham o Adventurer.</p></div>
+            {orderTestMode() && <p className="checkout-note">Modo de teste · Os pagamentos são simulados e liberam arquivos de amostra.</p>}
             <div className="offers"><Offer product="adventurer" reference={reference} bestseller={bestseller} /><Offer product="skills" reference={reference} bestseller={bestseller} /></div>
             <p className="checkout-note">Pagamento via AbacatePay <span aria-hidden="true">·</span> Download após a confirmação</p>
           </div>

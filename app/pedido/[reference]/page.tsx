@@ -21,8 +21,12 @@ async function Order({ params }: Pick<PageProps<"/pedido/[reference]">, "params"
   }
   const status = await paymentStatus(order).catch(() => "error");
   if (status === "paid") {
-    return <><Message title="Pagamento confirmado">Baixe seu pacote {products[order.product].name}. Você pode voltar por esta página ou pelo link enviado ao e-mail da compra durante o prazo de 30 dias após o início da compra.</Message>
-      <form action={`/api/download/${reference}`} method="post"><button className="button primary">Baixar pacote <span aria-hidden="true">↓</span></button></form></>;
+    return <><Message title={order.test ? "Pagamento de teste confirmado" : "Pagamento confirmado"}>
+      {order.test
+        ? "Baixe o arquivo de amostra para conferir a entrega."
+        : <>Baixe seu pacote {products[order.product].name}. Você pode voltar por esta página ou pelo link enviado ao e-mail da compra durante o prazo de 30 dias após o início da compra.</>}
+    </Message>
+      <form action={`/api/download/${reference}`} method="post"><button className="button primary">{order.test ? "Baixar amostra" : "Baixar pacote"} <span aria-hidden="true">↓</span></button></form></>;
   }
   if (status === "unavailable") {
     return <Message title="Download indisponível">Confira no comprovante da AbacatePay a situação do pagamento.</Message>;

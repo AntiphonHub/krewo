@@ -89,10 +89,7 @@ export async function createCheckout(product: Product) {
   secret();
   const origin = shopOrigin();
   const test = orderTestMode();
-  const local = origin.hostname === "localhost" || origin.hostname === "127.0.0.1";
-  const deployment = process.env.VERCEL_ENV;
-  if ((deployment === "preview" && !test)
-      || (test && deployment !== "preview" && (!local || process.env.VERCEL === "1"))) {
+  if (process.env.VERCEL_ENV === "preview" && !test) {
     throw new CheckoutError("abacatepay-environment");
   }
 
