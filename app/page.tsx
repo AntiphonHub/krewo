@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { price, products, type Product } from "./catalog";
 import { orderTestMode } from "./store/commerce";
+import DemoVideo from "./demo-video";
 
 const skills = [
   ["Blender", ["Criação de animações", "Animação de personagens rigados", "Validação de animações", "Exportação de animações para Unity"]],
@@ -10,15 +11,6 @@ const skills = [
 
 function Brand() {
   return <Link className="brand" href="/" aria-label="Krewo, início"><span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>krewo<span className="brand-dot">.</span></Link>;
-}
-
-function DemoVideo({ title, poster, src }: { title: string; poster: string; src: string }) {
-  return (
-    <video className="demo-video" aria-label={title} poster={poster} controls playsInline preload="none" width={1600} height={900}>
-      <source src={src} type="video/mp4" />
-      <a href={src}>Abrir demonstração em MP4</a>
-    </video>
-  );
 }
 
 function Offer({ product, reference, bestseller }: { product: Product; reference: boolean; bestseller: boolean }) {
@@ -67,7 +59,7 @@ export default function Home() {
               <div className="hero-actions"><a className="button primary" href="#ofertas">Ver ofertas <span aria-hidden="true">↗</span></a><a className="text-link" href="#gameplay">Ver gameplay <span aria-hidden="true">↓</span></a></div>
             </div>
             <figure className="hero-visual" data-visual>
-              <Image src="/krewo/adventurer.webp" alt="O jogador cercado por três capangas na arena Cerco do Adventurer" fill preload sizes="(max-width: 820px) calc(100vw - 36px), (max-width: 1384px) 48vw, 628px" />
+              <Image src="/krewo/adventurer.webp" alt="O jogador cercado por três capangas na arena Cerco do Adventurer" fill preload sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 820px) calc(100vw - 64px), (max-width: 1384px) 48vw, 628px" />
               <div className="media-tag"><span className="indicator" /> Adventurer <span className="tag-divider" /> Gameplay</div>
             </figure>
           </div>
