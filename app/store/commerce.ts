@@ -1,6 +1,9 @@
 import { createCipheriv, createDecipheriv, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { isProduct, products, type Product } from "../catalog";
 import { ensureArchive } from "./archives";
+import { shopOrigin } from "./origin";
+
+export { shopOrigin } from "./origin";
 
 export const orderLifetime = 30 * 24 * 60 * 60;
 export const orderReference = /^kw_[a-f0-9]{32}$/;
@@ -19,15 +22,6 @@ type Checkout = {
   items: { id: string; quantity: number }[]; status: string; devMode: boolean;
   createdAt?: string; customerId?: string | null; frequency?: string; isUpSell?: boolean;
 };
-
-export function shopOrigin() {
-  const origin = new URL(process.env.KREWO_ORIGIN ?? "http://localhost:3100");
-  const local = origin.hostname === "localhost" || origin.hostname === "127.0.0.1";
-  if ((!local && origin.protocol !== "https:") || origin.username || origin.password || origin.href !== `${origin.origin}/`) {
-    throw new Error("Invalid store origin");
-  }
-  return origin;
-}
 
 function secret() {
   const key = process.env.KREWO_ORDER_KEY ?? "";

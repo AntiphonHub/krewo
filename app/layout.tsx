@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { shopOrigin } from "./store/origin";
 import "./globals.css";
 
 const sans = Geist({ variable: "--font-sans", subsets: ["latin"] });
 const mono = Geist_Mono({ variable: "--font-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.KREWO_ORIGIN ?? "http://localhost:3100"),
+  metadataBase: shopOrigin(),
   openGraph: {
     title: "Krewo — Recursos para gamedev",
     description: "Template de ação e aventura para Unity e oito skills de Blender e Unity.",

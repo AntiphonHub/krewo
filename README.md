@@ -32,7 +32,7 @@ Em **Settings → Environment Variables**, configure os valores de cada ambiente
 
 | Variável | Valor |
 | --- | --- |
-| `KREWO_ORIGIN` | URL HTTPS exata usada para abrir a loja e voltar do checkout. Para Preview, prefira a URL estável da branch. |
+| `KREWO_ORIGIN` | URL HTTPS usada para abrir a loja e voltar do checkout. Na produção da Krewo, use `https://www.krewo.app`. No Preview, use a URL da branch. |
 | `KREWO_ORDER_KEY` | Chave hexadecimal de 64 caracteres. Use uma chave por ambiente e mantenha-a entre deploys enquanto houver pedidos no prazo de download. |
 | `ABACATEPAY_API_KEY` | Chave V2 com `CHECKOUT:CREATE` e `CHECKOUT:READ`, de sandbox no Preview e de produção no site publicado. |
 | `ABACATEPAY_SKILLS_ID` | ID `prod_...` do pacote de skills, com preço de 6000 centavos. |
